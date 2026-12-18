@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project - Team Finder</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #2563eb; }
+        body { background: #f8fafc; }
+        .navbar { background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%); }
+        .form-control, .form-select { border-radius: 8px; }
+        .form-control:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25); }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-users-cog"></i> Team Finder</a>
+            <div class="ms-auto">
+                <a href="/dashboard" class="btn btn-light btn-sm">Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="card-title fw-bold mb-4">
+                            <i class="fas fa-lightbulb"></i> Create New Project
+                        </h2>
+
+                        <form method="POST" action="/projects/create">
+                            <div class="mb-4">
+                                <label for="title" class="form-label fw-bold">Project Title</label>
+                                <input type="text" class="form-control form-control-lg" id="title" name="title" required placeholder="Enter project name">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="description" class="form-label fw-bold">Description</label>
+                                <textarea class="form-control" id="description" name="description" rows="3" required placeholder="Brief description of your project"></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="details" class="form-label fw-bold">Detailed Description</label>
+                                <textarea class="form-control" id="details" name="details" rows="5" placeholder="Provide more details about your project, goals, and expectations"></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="requiredMembers" class="form-label fw-bold">Team Size Needed</label>
+                                    <input type="number" class="form-control form-control-lg" id="requiredMembers" name="requiredMembers" required min="1" max="50">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="startDate" class="form-label fw-bold">Start Date</label>
+                                    <input type="datetime-local" class="form-control form-control-lg" id="startDate" name="startDate" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="deadline" class="form-label fw-bold">Deadline</label>
+                                <input type="datetime-local" class="form-control form-control-lg" id="deadline" name="deadline" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="skills" class="form-label fw-bold">Required Skills</label>
+                                <select class="form-select form-select-lg" id="skills" name="skillIds" multiple>
+                                    <option value="">-- Select Skills --</option>
+                                    <th:block th:each="skill : ${skills}">
+                                        <option th:value="${skill.id}" th:text="${skill.name}"></option>
+                                    </th:block>
+                                </select>
+                                <small class="text-muted">Hold Ctrl/Cmd to select multiple skills</small>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg flex-grow-1">
+                                    <i class="fas fa-check"></i> Create Project
+                                </button>
+                                <a href="/dashboard" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+</body>
+</html>

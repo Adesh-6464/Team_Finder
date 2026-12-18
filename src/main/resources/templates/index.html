@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Project Team Finder</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #2563eb; }
+        body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .navbar { background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%); }
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%); color: white; padding: 120px 0; }
+        .feature-card { border-radius: 12px; padding: 30px; text-align: center; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+        .feature-icon { font-size: 48px; color: var(--primary); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-users-cog"></i> Team Finder</a>
+            <div class="ms-auto">
+                <a href="/auth/login" class="btn btn-light btn-sm me-2">Login</a>
+                <a href="/auth/register" class="btn btn-outline-light btn-sm">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Find Your Perfect Team</h1>
+            <p class="lead mb-4">Connect with talented developers and collaborate on amazing projects</p>
+            <a href="/auth/register" class="btn btn-light btn-lg me-3">Get Started</a>
+            <a href="/projects" class="btn btn-outline-light btn-lg">Browse Projects</a>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Team Finder?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Post Projects</h3>
+                        <p>Share your project ideas and requirements with the community</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-magic"></i></div>
+                        <h3>Smart Matching</h3>
+                        <p>Find teammates based on skills and availability</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Collaborate</h3>
+                        <p>Build amazing things together with the right team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2024 Project Team Finder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
